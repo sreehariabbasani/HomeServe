@@ -1,0 +1,371 @@
+/* CSS Design System for HomeServe Food Delivery App */
+
+:root {
+  /* Fonts */
+  --font-family-title: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Color Palette - Saffron, Cream & Hues of Violet */
+  --primary: hsl(20, 100%, 60%);        /* Saffron */
+  --primary-hover: hsl(20, 100%, 50%);
+  --primary-light: hsl(20, 100%, 94%);
+  
+  --secondary: hsl(262, 70%, 58%);      /* Royal Violet */
+  --secondary-hover: hsl(262, 70%, 48%);
+  --secondary-light: hsl(262, 70%, 94%);
+
+  --cream-bg: hsl(35, 40%, 97%);        /* Cream Background */
+  --cream-surface: hsl(35, 30%, 99%);
+  
+  --dark-slate: hsl(220, 30%, 12%);
+  --text-main: hsl(220, 25%, 18%);
+  --text-muted: hsl(220, 14%, 46%);
+  
+  /* Status Colors */
+  --color-veg: hsl(134, 61%, 38%);       /* Green dot */
+  --color-nonveg: hsl(0, 75%, 45%);      /* Red dot */
+  --color-vegan: hsl(150, 70%, 35%);      /* Leaf Green */
+  --color-warning: hsl(38, 92%, 50%);    /* Amber */
+  --color-error: hsl(0, 75%, 45%);
+  --color-success: hsl(134, 61%, 38%);
+
+  /* Borders & Shadows */
+  --border-light: rgba(0, 0, 0, 0.08);
+  --border-focus: var(--primary);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+  --glass-blur: blur(16px);
+  
+  /* Layout Constants */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--cream-bg);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-title);
+  font-weight: 700;
+  color: var(--dark-slate);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* Premium Glassmorphic Cards & Panels */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-normal);
+}
+
+.glass-panel:hover {
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.08);
+}
+
+/* Main Container Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 72px; /* For mobile navigation bar space */
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    padding-bottom: 0;
+    padding-top: 80px; /* Space for desktop navbar */
+  }
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-family-title);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--dark-slate);
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: var(--font-family-body);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background-color: var(--cream-surface);
+  transition: var(--transition-fast);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* Premium Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: var(--font-family-title);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 14px rgba(255, 126, 64, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 126, 64, 0.4);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-light);
+  color: var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--secondary);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--border-light);
+  color: var(--text-main);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--text-main);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Micro-Animations & Utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.95;
+  }
+}
+
+.pulse-badge {
+  animation: pulse-soft 2s infinite ease-in-out;
+}
+
+/* Dietary Badge Dot */
+.dietary-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dietary-dot.veg { background-color: var(--color-veg); }
+.dietary-dot.nonveg { background-color: var(--color-nonveg); }
+.dietary-dot.vegan { background-color: var(--color-vegan); }
+
+/* Sticky bottom bar simulator controls styles */
+.simulator-console-btn {
+  position: fixed;
+  bottom: 84px;
+  right: 16px;
+  z-index: 1000;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--dark-slate);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+  .simulator-console-btn {
+    bottom: 24px;
+    right: 24px;
+  }
+}
+
+.simulator-console-btn:hover {
+  transform: rotate(30deg) scale(1.05);
+  background: var(--primary);
+}
+
+/* General Layout helpers */
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-veg {
+  background-color: hsl(134, 61%, 92%);
+  color: var(--color-veg);
+  border: 1px solid rgba(46, 125, 50, 0.15);
+}
+
+.badge-nonveg {
+  background-color: hsl(0, 75%, 94%);
+  color: var(--color-nonveg);
+  border: 1px solid rgba(198, 40, 40, 0.15);
+}
+
+.badge-vegan {
+  background-color: hsl(150, 70%, 92%);
+  color: var(--color-vegan);
+  border: 1px solid rgba(0, 137, 123, 0.15);
+}
+
+.badge-demand {
+  background: linear-gradient(135deg, hsl(10, 100%, 60%), hsl(30, 100%, 50%));
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 126, 64, 0.2);
+}
+
+/* Sold Out Overlay Grid Card Style */
+.sold-out-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: inherit;
+}
+
+.sold-out-tag {
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-title);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-transform: uppercase;
+}
